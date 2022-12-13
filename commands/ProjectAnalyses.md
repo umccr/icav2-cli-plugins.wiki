@@ -1,0 +1,147 @@
+## Get CWL Analysis Input JSON
+
+Given an analysis ID, return the input json used in the workflow launch.
+
+### Help
+
+```text
+icav2 projectanalyses get-cwl-analysis-input-json --help
+Usage:
+    icav2 projectanalyses help
+    icav2 projectanalyses get-cwl-analysis-input-json <analysis_id>
+
+Description:
+    Given an analysis ID, show the input json used to launch the pipeline.
+    Future enhancements of this command will allow a user to 'defererence' the input json.
+
+Options:
+    <analysis_id>            Required, the analysis id
+
+Environment variables:
+    ICAV2_BASE_URL           Optional, default set as https://ica.illumina.com/ica/rest
+    ICAV2_PROJECT_ID         Optional, taken from "$HOME/.icav2/.session.ica.yaml" if not set
+    ICAV2_ACCESS_TOKEN       Optional, taken from "$HOME/.icav2/.session.ica.yaml" if not set
+
+Example:
+    icav2 projectanalyses get-cwl-analysis-input-json abc--123456789
+```
+
+### Autocompletion
+
+Use the `<tab>` command to get the analysis id
+
+### GIF Example
+
+:construction:
+
+## Get CWL Analysis Output JSON
+
+Collect the output json of a CWL Analysis
+
+
+```text
+icav2 projectanalyses get-cwl-analysis-output-json --help
+Usage:
+    icav2 projectanalyses help
+    icav2 projectanalyses get-cwl-analysis-output-json <analysis_id>
+
+Description:
+    Given an analysis ID, show the output json at
+    Future enhancements of this command will allow a user to 'defererence' the input json.
+
+Options:
+    <analysis_id>            Required, the analysis id
+
+Environment variables:
+    ICAV2_BASE_URL           Optional, default set as https://ica.illumina.com/ica/rest
+    ICAV2_PROJECT_ID         Optional, taken from "$HOME/.icav2/.session.ica.yaml" if not set
+    ICAV2_ACCESS_TOKEN       Optional, taken from "$HOME/.icav2/.session.ica.yaml" if not set
+
+Example:
+    icav2 projectanalyses get-cwl-analysis-output-json abc--123456789
+```
+
+### Autocompletion
+
+Use the `<tab>` command to get the analysis id
+
+### GIF Example
+
+:construction:
+
+## List Analysis Steps
+
+```text
+Usage:
+    icav2 projectanalyses list-analysis-steps help
+    icav2 projectanalyses list-analysis-steps <analysis_id>
+                                              [--show-technical-steps]
+
+Description:
+    List analysis steps
+
+Options:
+    <analysis_id>                              Required, the id of the analysis
+    --show-technical-steps                     Optional, Also list technical steps
+
+Environment:
+    ICAV2_ACCESS_TOKEN (optional, set as ~/.icav2/.session.ica.yaml if not set)
+    ICAV2_BASE_URL (optional, defaults to ica.illumina.com)
+    ICAV2_PROJECT_ID (optional, set as ~/.icav2/.session.ica.yaml if not set)
+
+
+Example:
+    icav2 projectanalyses list-analysis-steps <analysis_id>
+```
+
+### GIF Example
+
+![list-analysis-steps](../gifs/list_analysis_steps.gif)
+
+### Autocompletion
+
+Use the `<tab>` command to get the analysis id
+
+
+## Get Analysis Step Logs
+
+```text
+Usage:
+    icav2 projectanalyses get-analysis-step-logs help
+    icav2 projectanalyses get-analysis-step-logs <analysis_id>
+                                                 (--step-name=<step_name>)
+                                                 (--stdout | --stderr)
+                                                 [--output-path=<output_file>]
+
+Description:
+    Given an analysis id and project id, print either the log stderr or log stdout to console or to an output file
+    The step name can be collected by running cwl-ica icav2-list-analysis-steps.
+    You can also use 'cwltool' as the step-name parameter to print the cwltool debug logs.
+
+Options:
+    <analysis_id>                              Required, the analysis id you wish to list logs of
+    --step-name=<step_name>                    Required, the name of the step, use 'cwltool' to get the cwltool debug logs (maps to technical step id pipeline_runner.0)
+    --stdout                                   Optional, get the stdout of a step
+    --stderr                                   Optional, get the stderr of a step
+                                               Must specify one (and only one of) --stdout and --stderr
+    --output-path=<output_file>                Write output to file, otherwise written to stdout / console
+
+Environment:
+    ICAV2_ACCESS_TOKEN (optional, defaults to value in ~/.icav2/session.ica.yaml)
+    ICAV2_BASE_URL (optional, defaults to ica.illumina.com)
+    ICAV2_PROJECT_ID (optional, defaults to value in ~/.icav2/session.ica.yaml)
+
+
+Example:
+    icav2 projectanalyses get-analysis-step-logs abcd12345 --step-name bclconvert_run_step --stdout
+    icav2 projectanalyses get-analysis-step-logs abcd12345 --step-name cwltool --stderr --output-path cwltool-debug-logs.txt
+```
+
+### GIF Example
+
+![list-analysis-steps](../gifs/get_analysis_step.gif)
+
+### Autocompletion
+
+Use the `<tab>` command to get the analysis id
+

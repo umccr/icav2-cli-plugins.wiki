@@ -63,6 +63,6 @@ This includes:
   * Get the stdout or stderr given an analysis id and analysis step
 
 [installation_page]: Installation
-[context_page]: commands/ContextHandling
-[projectdata_page]: commands/ProjectData
-[projectanalysis_page]: commands/ProjectAnalyses
+[context_page]: ContextHandling
+[projectdata_page]: ProjectData
+[projectanalysis_page]: ProjectAnalyses

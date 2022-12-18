@@ -1,5 +1,7 @@
 ## Create CWL Workflow from ZIP
 
+> :bullettrain_front:
+
 Deploy a zipped file to project in ICAV2
 
 ### Help
@@ -37,6 +39,8 @@ Use the `<tab>` command to list available analysis storage sizes
 ![gif_example](../gifs/create_cwl_workflow_example.gif)
 
 ## Create CWL WES Input Template
+
+> :bullettrain_front:
 
 Given a pipeline ID or pipeline code, create an input template ready for launch.
 
@@ -110,6 +114,8 @@ Use the `<tab>` command to get the pipeline id or pipeline code, OR analysis sto
 ![gif_example](../gifs/create_cwl_wes_input_template.gif)
 
 ## Start CWL WES
+
+> :bullettrain_front:
 
 Start a pipeline given a path to an input CWL WES template
 

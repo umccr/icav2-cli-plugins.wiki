@@ -1,0 +1,7 @@
+- [Home](Home)
+- [Installation](Installation)
+- Plugins:
+  - [Context Handling](commands/ContextHandling)
+  - [Project Data](commands/ProjectData)
+  - [Project Pipelines](commands/ProjectPipelines)
+  - [Project Data](commands/ProjectAnalyses)

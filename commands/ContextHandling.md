@@ -51,5 +51,5 @@ You can press `<tab>` to produce a list of available project contexts
 
 ### GIF Example
 
-![enter_project](../gifs/projects_enter.gif)
+![enter_project](gifs/projects_enter.gif)
 

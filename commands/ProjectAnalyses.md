@@ -102,7 +102,7 @@ Example:
 
 ### GIF Example
 
-![list-analysis-steps](../gifs/list_analysis_steps.gif)
+![list-analysis-steps](gifs/list_analysis_steps.gif)
 
 ### Autocompletion
 
@@ -147,7 +147,7 @@ Example:
 
 ### GIF Example
 
-![list-analysis-steps](../gifs/get_analysis_step.gif)
+![list-analysis-steps](gifs/get_analysis_step.gif)
 
 ### Autocompletion
 

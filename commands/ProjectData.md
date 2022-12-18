@@ -43,7 +43,7 @@ Use the `<tab>` command to traverse through files and folders as you would with 
 
 ### GIF Example
 
-![gif_example](../gifs/projectdata_ls.gif)
+![gif_example](gifs/projectdata_ls.gif)
 
 ## View
 
@@ -83,7 +83,7 @@ Use the `<tab>` command to traverse through files and folders as you would with 
 
 ### GIF Example
 
-![gif_example](../gifs/projectdata_view.gif)
+![gif_example](gifs/projectdata_view.gif)
 
 ## S3-Sync Commands
 
@@ -185,7 +185,7 @@ Examples: icav2 projectdata s3-sync-download /test_data/outputs/ $HOME/outputs/
 
 ### GIF Example
 
-![s3-sync-upload-gif](../gifs/s3_sync_upload.gif)
+![s3-sync-upload-gif](gifs/s3_sync_upload.gif)
 
 ### Autocompletion
 

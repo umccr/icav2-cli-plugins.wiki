@@ -1,3 +1,10 @@
+- [Local contexts](#local-contexts)
+  - [Help page](#help-page)
+  - [Enter a context locally](#enter-a-context-locally)
+  - [Enter a context globally](#enter-a-context-globally)
+  - [Autocompletion](#autocompletion)
+  - [GIF Example](#gif-example)
+
 ## Local contexts
 
 The icav2 cli binary uses the `~/.icav2/.session.ica.yaml` file to handle project contexts by

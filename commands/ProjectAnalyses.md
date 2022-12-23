@@ -1,3 +1,18 @@
+- [Get CWL Analysis Input JSON](#get-cwl-analysis-input-json)
+  - [Help](#help)
+  - [Autocompletion](#autocompletion)
+  - [GIF Example](#gif-example)
+- [Get CWL Analysis Output JSON](#get-cwl-analysis-output-json)
+  - [Autocompletion](#autocompletion-1)
+  - [GIF Example](#gif-example-1)
+- [List Analysis Steps](#list-analysis-steps)
+  - [GIF Example](#gif-example-2)
+  - [Autocompletion](#autocompletion-2)
+- [Get Analysis Step Logs](#get-analysis-step-logs)
+  - [GIF Example](#gif-example-3)
+  - [Autocompletion](#autocompletion-3)
+
+
 ## Get CWL Analysis Input JSON
 
 Given an analysis ID, return the input json used in the workflow launch.

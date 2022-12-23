@@ -1,3 +1,17 @@
+- [Ls](#ls)
+  - [Help](#help)
+  - [Autocompletion](#autocompletion)
+  - [GIF Example](#gif-example)
+- [View](#view)
+  - [Autocompletion](#autocompletion-1)
+  - [GIF Example](#gif-example-1)
+- [S3-Sync Commands](#s3-sync-commands)
+  - [s3-sync-upload usage](#s3-sync-upload-usage)
+  - [s3-sync-download usage](#s3-sync-download-usage)
+  - [GIF Example](#gif-example-2)
+  - [Autocompletion](#autocompletion-2)
+
+
 ## Ls
 
 Traverse a file system as if it's a posix file system. 

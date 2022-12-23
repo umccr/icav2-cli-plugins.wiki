@@ -1,5 +1,13 @@
 Welcome to the ICAv2 CLI Plugins Home Page
 
+- [Installation](#installation)
+- [Legend](#legend)
+- [Context Handling](#context-handling)
+- [Project Data](#project-data)
+- [Project Pipelines](#project-pipelines)
+- [Project Analyses](#project-analyses)
+
+
 ## Installation
 
 Please head to the [installation page][installation_page] for instructions on how to install this plugin.

@@ -1,3 +1,7 @@
+- [From release (recommended)](#from-release-recommended)
+- [From source](#from-source)
+
+
 ## From release (recommended)
 
 Step 1: Please head to the [releases page][releases_page] to download the release bundle.  

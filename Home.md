@@ -17,7 +17,7 @@ For information on icav2 context handling, please visit the [context page][conte
 
 This includes:
 
-* icav2 projects enter :bullettrain_front: 
+* icav2 projects enter
   * For switching project contexts within a single terminal
 
 ## Project Data
@@ -25,13 +25,13 @@ This includes:
 For information on plugins for icav2 projectdata, please visit the [projectdata page][projectdata_page] 
 
 This includes:
-* icav2 projectdata ls  :bullettrain_front:
+* icav2 projectdata ls
   * For quick non-recursive listing of files / folders in a directory
-* icav2 projectdata view  :bullettrain_front:
+* icav2 projectdata view
   * For quick viewing of a file in a project context without needing to first download the file
-* icav2 projectdata s3-sync-download  :bullettrain_front:
+* icav2 projectdata s3-sync-download
   * For downloading a directory through aws s3 sync
-* icav2 projectdata s3-sync-upload  :bullettrain_front:
+* icav2 projectdata s3-sync-upload
   * For uploading a directory through aws s3 sync
 * icav2 projectdata create-download-script  :taxi:
 
@@ -41,11 +41,11 @@ This includes:
 For information on plugins for icav2 projectpipelines, please visit the [projectpipeline_page][projectpipeline_page]
 
 This includes:
-* icav2 projectpipeline create-cwl-workflow-from-zip  :bullettrain_front:
+* icav2 projectpipeline create-cwl-workflow-from-zip
   * Given a zip file, create a cwl workflow in the current project context
-* icav2 projectpipeline create-cwl-wes-input-template  :bullettrain_front:
+* icav2 projectpipeline create-cwl-wes-input-template
   * Create a CWL WES input template for a given pipeline id or pipeline code
-* icav2 projectpipeline start-cwl-wes  :bullettrain_front:
+* icav2 projectpipeline start-cwl-wes
   * Start a pipeline analysis from an input template
 
 ## Project Analyses
@@ -53,13 +53,13 @@ This includes:
 For information on plugins for icav2 projectanalysis, please visit the [projectanalysis_page][projectanalysis_page]
 
 This includes:
-* icav2 projectanalysis get-cwl-analysis-input-json  :bullettrain_front:
+* icav2 projectanalysis get-cwl-analysis-input-json
   * Get the input json given an analysis id
-* icav2 projectpipeline get-cwl-analysis-output-json  :bullettrain_front:
+* icav2 projectpipeline get-cwl-analysis-output-json
   * Get the output json given an analysis id
-* icav2 projectpipeline list-analysis-steps  :bullettrain_front:
+* icav2 projectpipeline list-analysis-steps  
   * List the analysis steps for a running, complete or failed pipeline analysis
-* icav2 projectpipeline get-analysis-step-logs  :bullettrain_front:
+* icav2 projectpipeline get-analysis-step-logs
   * Get the stdout or stderr given an analysis id and analysis step
 
 [installation_page]: Installation

@@ -1,7 +1,5 @@
 ## Ls
 
-> :bullettrain_front:
-
 Traverse a file system as if it's a posix file system. 
 
 Use the --long-listing, --time, and --reverse commands to sort your output. 
@@ -47,8 +45,6 @@ Use the `<tab>` command to traverse through files and folders as you would with 
 
 ## View
 
-> :bullettrain_front:
-
 Stream a file to stdout (or your browser) with the projectdata view subcommand
 
 ```text
@@ -87,8 +83,6 @@ Use the `<tab>` command to traverse through files and folders as you would with 
 
 ## S3-Sync Commands
 
-> :bullettrain_front:
-
 Uses the aws s3 sync command to upload and download directories.  
 
 User can specify multiple additional s3 parameters to test uploads / downloads OR to upload / download only certain files. 
@@ -96,8 +90,6 @@ User can specify multiple additional s3 parameters to test uploads / downloads O
 Can also specify a write-script-path so the output script can be copied to a server that does not have access to the icav2 cli.  
 
 ### s3-sync-upload usage
-
-> :bullettrain_front:
 
 ```text
 $ icav2 projectdata s3-sync-upload --help

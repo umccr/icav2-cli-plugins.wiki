@@ -1,7 +1,5 @@
 ## Local contexts
 
-> :bullettrain_front:
-
 The icav2 cli binary uses the `~/.icav2/.session.ica.yaml` file to handle project contexts by
 setting the 'project-id' key.  
 

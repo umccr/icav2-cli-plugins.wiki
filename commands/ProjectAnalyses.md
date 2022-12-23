@@ -1,7 +1,5 @@
 ## Get CWL Analysis Input JSON
 
-> :bullettrain_front:
-
 Given an analysis ID, return the input json used in the workflow launch.
 
 ### Help
@@ -38,8 +36,6 @@ Use the `<tab>` command to get the analysis id
 
 ## Get CWL Analysis Output JSON
 
-> :bullettrain_front:
-
 Collect the output json of a CWL Analysis
 
 
@@ -75,8 +71,6 @@ Use the `<tab>` command to get the analysis id
 
 ## List Analysis Steps
 
-> :bullettrain_front:
-
 ```text
 Usage:
     icav2 projectanalyses list-analysis-steps help
@@ -110,8 +104,6 @@ Use the `<tab>` command to get the analysis id
 
 
 ## Get Analysis Step Logs
-
-> :bullettrain_front:
 
 ```text
 Usage:

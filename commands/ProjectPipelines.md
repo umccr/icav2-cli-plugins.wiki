@@ -1,3 +1,18 @@
+- [Create CWL Workflow from ZIP](#create-cwl-workflow-from-zip)
+  - [Help](#help)
+  - [Autocompletion](#autocompletion)
+- [Create CWL Workflow from GitHub Release](#create-cwl-workflow-from-github-release)
+  - [Help](#help-1)
+  - [Autocompletion](#autocompletion-1)
+  - [GIF Example](#gif-example)
+- [Create CWL WES Input Template](#create-cwl-wes-input-template)
+  - [Autocompletion](#autocompletion-2)
+  - [GIF Example](#gif-example-1)
+- [Start CWL WES](#start-cwl-wes)
+  - [GIF Example](#gif-example-2)
+  - [Autocompletion](#autocompletion-3)
+
+
 ## Create CWL Workflow from ZIP
 
 > :bullettrain_front:

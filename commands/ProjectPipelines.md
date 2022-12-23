@@ -2,7 +2,7 @@
 
 > :bullettrain_front:
 
-Deploy a zipped file to project in ICAV2
+Deploy a CWL workflow to project in ICAV2 from a zip file
 
 ### Help
 
@@ -34,9 +34,47 @@ Example:
 
 Use the `<tab>` command to list available analysis storage sizes 
 
+## Create CWL Workflow from GitHub Release
+
+> :bullettrain_front:
+
+Deploy a workflow to project in ICAV2 by specifying a github release
+
+### Help
+
+```text
+Usage:
+    icav2 projectpipelines create-cwl-workflow-from-github-release help
+    icav2 projectpipelines create-cwl-workflow-from-github-release <github_release_url>
+                                                                   [--analysis-storage-id=<analysis_storage_id> | --analysis-storage-size=<analysis_storage_size>]
+
+Description:
+    From a GitHub release, deploy a workflow to ICAv2
+
+Options:
+    <github_release_url>                               Required, path to GitHub release url
+    --analysis-storage-id=<analysis_storage_id>        Optional, takes precedence over analysis-storage-size
+    --analysis-storage-size=<analysis_storage_size>    Optional, default is set to Small
+
+Environment variables:
+    ICAV2_BASE_URL           Optional, default set as https://ica.illumina.com/ica/rest
+    ICAV2_PROJECT_ID         Optional, taken from "$HOME/.icav2/.session.ica.yaml" if not set
+    ICAV2_ACCESS_TOKEN       Optional, taken from "$HOME/.icav2/.session.ica.yaml" if not set
+
+Requirements:
+    Requires 'gh' binary to be installed
+
+Example:
+    icav2 projectpipelines create-cwl-workflow-from-github-release https://github.com/umccr/cwl-ica/releases/tag/dragen-pon-qc/3.9.3__221221152834 --analysis-storage-size Small
+```
+
+### Autocompletion
+
+Use the `<tab>` command to list available analysis storage sizes 
+
 ### GIF Example
 
-![gif_example](gifs/create_cwl_workflow_example.gif)
+:construction:
 
 ## Create CWL WES Input Template
 

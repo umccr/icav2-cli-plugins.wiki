@@ -4,4 +4,4 @@
   - [Context Handling](ContextHandling)
   - [Project Data](ProjectData)
   - [Project Pipelines](ProjectPipelines)
-  - [Project Data](ProjectAnalyses)
+  - [Project Analyses](ProjectAnalyses)

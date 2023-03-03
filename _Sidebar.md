@@ -5,3 +5,5 @@
   - [Project Data](ProjectData)
   - [Project Pipelines](ProjectPipelines)
   - [Project Analyses](ProjectAnalyses)
+- Stories:
+  - [Pipeline Deployments Via GitHub](pipeline-deployments-via-github)

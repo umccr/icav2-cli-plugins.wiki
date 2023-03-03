@@ -3,13 +3,22 @@
   - [Autocompletion](#autocompletion)
   - [GIF Example](#gif-example)
 - [View](#view)
+  - [Usage](#usage)
   - [Autocompletion](#autocompletion-1)
   - [GIF Example](#gif-example-1)
+- [Find](#find)
+  - [find usage](#find-usage)
+  - [Autocompletion](#autocompletion-2)
+  - [GIF Example](#gif-example-2)
 - [S3-Sync Commands](#s3-sync-commands)
   - [s3-sync-upload usage](#s3-sync-upload-usage)
   - [s3-sync-download usage](#s3-sync-download-usage)
-  - [GIF Example](#gif-example-2)
-  - [Autocompletion](#autocompletion-2)
+  - [GIF Example](#gif-example-3)
+  - [Autocompletion](#autocompletion-3)
+- [Create Download Script](#create-download-script)
+  - [Usage](#usage-1)
+  - [GIF Example](#gif-example-4)
+  - [Autocompletion](#autocompletion-4)
 
 
 ## Ls
@@ -61,6 +70,8 @@ Use the `<tab>` command to traverse through files and folders as you would with 
 
 Stream a file to stdout (or your browser) with the projectdata view subcommand
 
+### Usage
+
 ```text
 icav2 projectdata view --help
 Usage:
@@ -94,6 +105,62 @@ Use the `<tab>` command to traverse through files and folders as you would with 
 ### GIF Example
 
 ![gif_example](gifs/projectdata_view.gif)
+
+## Find
+
+ Find data in directory, similar to find in a posix file system.
+
+### find usage
+
+```text
+Usage:
+    icav2 projectdata find help
+    icav2 projectdata find [-w=<min_depth> | --min-depth=<min_depth>]
+                           [-x=<max_depth> | --max-depth=<max_depth]
+                           [--type=<type>]
+                           [-n=<name> | --name=<name>]
+                           [-l | --long-listing]
+                           [-t | --time]
+                           [-r | --reverse]
+    icav2 projectdata find <data_path>
+                           [-w=<min_depth> | --min-depth=<min_depth>]
+                           [-x=<max_depth> | --max-depth=<max_depth]
+                           [--type=<type>]
+                           [-n=<name> | --name=<name>]
+                           [-c=<creator_username_or_id> | --creator=<creator_username_or_id>]
+                           [-l | --long-listing]
+                           [-t | --time]
+                           [-r | --reverse]
+
+Description:
+    Find data in directory, similar to find in a posix file system.
+
+Options:
+    <data_path>                                                Optional, data path, defaults to '/'
+    -w=<min_depth>, --min-depth=<min_depth>                    Optional, minimum depth to search
+    -x=<max_depth>, --max-depth=<max_depth>                    Optional, maximum depth to search
+    --type=<type>                                              Optional, one of "FILE" or "DIRECTORY"
+    -n=<name>, --name=<name>                                   Optional, name of file or directory, regex expressions are possible here
+    -c=<creator_id_or_name>, --creator=<creator_id_or_name>    Optional, creator username or id
+    -l, --long-listing                                         Optional, use long-listing format to show owner, modification timestamp and size
+    -t, --time                                                 Optional, sort items by time
+    -r, --reverse                                              Optional, reverse order
+
+Environment variables:
+    ICAV2_BASE_URL           Optional, default set as https://ica.illumina.com/ica/rest
+    ICAV2_PROJECT_ID         Optional, taken from "$HOME/.icav2/.session.ica.yaml" if not set
+    ICAV2_ACCESS_TOKEN       Optional, taken from "$HOME/.icav2/.session.ica.yaml" if not set
+
+Example: icav2 projectdata find /reference_data/
+```
+
+### Autocompletion
+
+Use the `<tab>` command to traverse through files and folders as you would with a regular file system
+
+### GIF Example
+
+:construction:
 
 ## S3-Sync Commands
 
@@ -192,6 +259,69 @@ Examples: icav2 projectdata s3-sync-download /test_data/outputs/ $HOME/outputs/
 ### GIF Example
 
 ![s3-sync-upload-gif](gifs/s3_sync_upload.gif)
+
+### Autocompletion
+
+Use the `<tab>` command to traverse through files and folders as you would with a regular file system
+
+## Create Download Script
+
+Create a download script that can download the ICAv2 data from anywhere.  
+
+This creates a script from a template that houses the presigned urls.
+
+Use the --public-key, or keybase options to encrypt the presigned urls in the script.  
+
+### Usage
+
+```text
+Usage:
+    icav2 projectdata create-download-script help
+    icav2 projectdata create-download-script <data_path>
+                                             (--name <name_of_script>)
+                                             [--output-directory /path/to/output/]
+                                             [--public-key <public_key_path> | --keybase-username <keybase_username> | --keybase-team <keybase_team} ]
+                                             [--file-regex <regex>]
+
+Description:
+    Create a script to download a folder from icav2.
+    This will generate a script that contains a list of presigned urls to download from.
+
+    If a public key or keybase username is specified, the presigned urls will be encrypted.
+
+
+Options:
+    <data_path>                                        Required, path to icav2 data folder you wish to download from
+
+    --name <name>                                      Descriptor of the data being downloaded
+
+    --output-directory </path/to/output/dir/>          Directory to place the output file ($PWD by default)
+
+    --public-key </path/to/output/key.pem>             Path to a public key (PEM) used to encrypt the data via
+                                                       openssl pkeyutl -encrypt -keyform PEM -inkey /path/to/public-key
+    --keybase-username <your-username>                 Collects the public key for a keybase user to encrypt data
+    --keybase-team <your-team>                         Collects the public key for a keybase team to encrypt data
+
+    --file-regex <regex>                               Only add files to the download script that match a regex
+
+Environment variables:
+    ICAV2_BASE_URL           Optional, default set as https://ica.illumina.com/ica/rest
+    ICAV2_PROJECT_ID         Optional, taken from "$HOME/.icav2/.session.ica.yaml" if not set
+    ICAV2_ACCESS_TOKEN       Required, taken from "$HOME/.icav2/.session.ica.yaml" if not set
+
+
+Extras:
+    If --keybase-username or --keybase-team is specified, one MUST have keybase cli installed.
+    If --public-key is specified, openssl must be installed.
+
+Examples: icav2 projectdata create-download-script /test_data/outputs/
+    icav2 projectdata create-download-script /test_data/outputs/ --name test-data-outputs --keybase-username alexiswl --file-regex '*.bam'
+```
+
+
+### GIF Example
+
+:construction:
 
 ### Autocompletion
 

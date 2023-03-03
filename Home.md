@@ -73,4 +73,5 @@ This includes:
 [installation_page]: Installation
 [context_page]: ContextHandling
 [projectdata_page]: ProjectData
+[projectpipeline_page]: ProjectPipelines
 [projectanalysis_page]: ProjectAnalyses

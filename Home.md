@@ -58,20 +58,22 @@ This includes:
 
 ## Project Analyses
 
-For information on plugins for icav2 projectanalysis, please visit the [projectanalysis_page][projectanalysis_page]
+For information on plugins for icav2 projectanalyses, please visit the [projectanalyses_page][projectanalyses_page]
 
 This includes:
-* icav2 projectanalysis get-cwl-analysis-input-json
+* icav2 projectanalyses get-cwl-analysis-input-json
   * Get the input json given an analysis id
-* icav2 projectpipeline get-cwl-analysis-output-json
+* icav2 projectanalyses get-cwl-analysis-output-json
   * Get the output json given an analysis id
-* icav2 projectpipeline list-analysis-steps  
+* icav2 projectanalyses list-analysis-steps  
   * List the analysis steps for a running, complete or failed pipeline analysis
-* icav2 projectpipeline get-analysis-step-logs
+* icav2 projectanalyses get-analysis-step-logs
   * Get the stdout or stderr given an analysis id and analysis step
+* icav2 projectanalyses gantt-plot
+  * Show a gantt plot of an analysis over time
 
 [installation_page]: Installation
 [context_page]: ContextHandling
 [projectdata_page]: ProjectData
 [projectpipeline_page]: ProjectPipelines
-[projectanalysis_page]: ProjectAnalyses
+[projectanalyses_page]: ProjectAnalyses

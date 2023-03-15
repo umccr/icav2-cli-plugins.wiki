@@ -491,7 +491,8 @@ null
 
 If we wish to find a file in the output directory we can use the `projectdata find` subcommand.  
 
-Since we set the output parent folder path to 
+Since we set the output parent folder path to _/test_data/test_illumina_somatic_test_data/HCC1187/outputs/_ and the user reference to _dragen_somatic_test_workflow_, 
+we can use the output parent folder path as the data path and then the user reference in the name parameter since the output folder will start with the user reference. 
 
 ```
 icav2 projectdata find /test_data/test_illumina_somatic_test_data/HCC1187/outputs/ \

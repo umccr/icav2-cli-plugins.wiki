@@ -1,3 +1,4 @@
+- [Main help](#main-help)
 - [Ls](#ls)
   - [Help](#help)
   - [Autocompletion](#autocompletion)
@@ -20,6 +21,50 @@
   - [GIF Example](#gif-example-4)
   - [Autocompletion](#autocompletion-4)
 
+## Main help
+
+```
+
+Usage:
+  icav2 projectdata <command> <args...>
+
+CLI Commands:
+  archive              archive data
+  create               Create data id for a project
+  delete               delete data
+  download             Download a file/folder
+  downloadurl          get download url
+  folderuploadsession  Get details of a folder upload
+  get                  Get details of a data
+  link                 Link data to a project
+  list                 List data
+  mount                Mount project data
+  temporarycredentials fetch temporal credentials for data
+  unarchive            unarchive data
+  unlink               Unlink data to a project
+  unmount              Unmount project data
+  update               Updates the details of a data
+  upload               Upload a file/folder
+
+Plugin Commands:
+  ls                       List data with standard posix ls options
+  view                     View a file and parse into stdout
+  find                     Find a file / directory based on depth, regex and type (like unix find)
+  s3-sync-upload           Upload a directory to a project folder, calling aws s3 sync underneath
+  s3-sync-download         Download a directory to a project folder, calling aws s3 sync underneath
+  create-download-script   Create a shell script that downloads a project folder via presigned urls
+
+Flags:
+  -h, --help   help for projectanalyses
+
+Global Flags:
+  -t, --access-token string    JWT used to call rest service
+  -o, --output-format string   output format (default "table")
+  -s, --server-url string      server url to direct commands
+  -k, --x-api-key string       api key used to call rest service
+
+Use "icav2 projectdata [command] --help" for more information about a command.
+```
 
 ## Ls
 

@@ -1,3 +1,4 @@
+- [Main usage](#main-usage)
 - [Create CWL Workflow from ZIP](#create-cwl-workflow-from-zip)
   - [Help](#help)
   - [Autocompletion](#autocompletion)
@@ -12,6 +13,39 @@
   - [GIF Example](#gif-example-2)
   - [Autocompletion](#autocompletion-3)
 
+## Main usage
+
+```
+
+Usage:
+  icav2 projectpipelines <command> <args...>
+
+Available Commands:
+  create      Create a pipeline
+  input       Retrieve input parameters of pipeline
+  link        Link pipeline to a project
+  list        List of pipelines for a project
+  start       Start a pipeline
+  unlink      Unlink pipeline from a project
+
+Plugin Commands:
+  create-cwl-workflow-from-zip             Upload a CWL Workflow to ICAv2 from a local zip path
+  create-cwl-workflow-from-github-release  Upload a CWL Workflow to ICAv2 from a GitHub Release
+  create-cwl-wes-input-template            Create a template for a CWL pipeline
+  start-cwl-wes                            Launch a CWL workflow from a WES yaml
+
+Flags:
+  -h, --help   help for projectpipelines
+
+Global Flags:
+  -t, --access-token string    JWT used to call rest service
+  -o, --output-format string   output format (default "table")
+  -s, --server-url string      server url to direct commands
+  -k, --x-api-key string       api key used to call rest service
+
+Use "icav2 projectpipelines [command] --help" for more information about a command.
+
+```
 
 ## Create CWL Workflow from ZIP
 

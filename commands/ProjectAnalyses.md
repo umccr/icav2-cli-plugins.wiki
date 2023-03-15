@@ -1,3 +1,4 @@
+- [Main help](#main-help)
 - [Get CWL Analysis Input JSON](#get-cwl-analysis-input-json)
   - [Help](#help)
   - [Autocompletion](#autocompletion)
@@ -11,7 +12,41 @@
 - [Get Analysis Step Logs](#get-analysis-step-logs)
   - [GIF Example](#gif-example-3)
   - [Autocompletion](#autocompletion-3)
+- [Gantt Plot](#gantt-plot)
+  - [GIF Example](#gif-example-4)
+  - [Autocompletion](#autocompletion-4)
 
+## Main help
+
+```
+Usage:
+  icav2 projectanalyses <command> <args...>
+
+CLI Commands:
+  get         Get the details of an analysis
+  input       Retrieve input of analyses commands
+  list        List of analyses for a project
+  output      Retrieve output of analyses commands
+  update      Update tags of analyses
+
+Plugin Commands:
+  get-cwl-analysis-input-json      Get input json for cwl analysis
+  get-cwl-analysis-output-json     Get output json for cwl analysis
+  list-analysis-steps              List the steps for a cwl analysis
+  get-analysis-step-logs           Get the log outputs for a cwl analysis step
+  gantt-plot                       Create a gantt-plot for analysis
+
+Flags:
+  -h, --help   help for projectanalyses
+
+Global Flags:
+  -t, --access-token string    JWT used to call rest service
+  -o, --output-format string   output format (default "table")
+  -s, --server-url string      server url to direct commands
+  -k, --x-api-key string       api key used to call rest service
+
+Use "icav2 projectanalyses [command] --help" for more information about a command.
+```
 
 ## Get CWL Analysis Input JSON
 
@@ -160,3 +195,35 @@ Example:
 
 Use the `<tab>` command to get the analysis id
 
+## Gantt Plot
+
+```text
+Usage:
+    icav2 projectanalyses gantt-plot help
+    icav2 projectanalyses gantt-plot <analysis_id>
+                                     [--output-path <output_plot_path>]
+
+Description:
+    Create a gantt plot for an analysis run
+
+Options:
+    <analysis_id>                              Required, the id of the analysis
+    --output-path <output_plot_path>           Optional, The output path (should end in .png), otherwise the output is <analysis_id>.gantt.png
+
+Environment:
+    ICAV2_ACCESS_TOKEN (optional, set as ~/.icav2/.session.ica.yaml if not set)
+    ICAV2_BASE_URL (optional, defaults to ica.illumina.com)
+    ICAV2_PROJECT_ID (optional, set as ~/.icav2/.session.ica.yaml if not set)
+
+
+Example:
+    icav2 projectanalyses gantt-plot abc12345 --output-plot gantt.png
+```
+
+### GIF Example
+
+:construction:
+
+### Autocompletion
+
+Use the `<tab>` command to get the analysis id

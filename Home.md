@@ -41,7 +41,7 @@ This includes:
   * For downloading a directory through aws s3 sync
 * icav2 projectdata s3-sync-upload
   * For uploading a directory through aws s3 sync
-* icav2 projectdata create-download-script  :taxi:
+* icav2 projectdata create-download-script
 
 
 ## Project Pipelines

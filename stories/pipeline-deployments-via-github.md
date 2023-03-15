@@ -463,7 +463,7 @@ icav2 projectanalyses gantt-plot "${dragen_somatic_analysis_id}" \
 
 Which gives us the following image
 
-![](../images/fc79803f-9ae4-4a04-ade7-d8d6bbb54aee.gantt.png)
+![](images/fc79803f-9ae4-4a04-ade7-d8d6bbb54aee.gantt.png)
 
 ## Finding the output data
 

@@ -13,7 +13,7 @@
   - [GIF Example](#gif-example-3)
   - [Autocompletion](#autocompletion-3)
 - [Gantt Plot](#gantt-plot)
-  - [GIF Example](#gif-example-4)
+  - [Example](#example)
   - [Autocompletion](#autocompletion-4)
 
 ## Main help
@@ -220,7 +220,9 @@ Example:
     icav2 projectanalyses gantt-plot abc12345 --output-plot gantt.png
 ```
 
-### GIF Example
+### Example
+
+![gantt-plot](images/fc79803f-9ae4-4a04-ade7-d8d6bbb54aee.gantt.png)
 
 :construction:
 

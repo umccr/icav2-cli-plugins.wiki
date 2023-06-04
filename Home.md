@@ -99,4 +99,4 @@ This includes:
 [projectdata_page]: ProjectData
 [projectpipeline_page]: ProjectPipelines
 [projectanalyses_page]: ProjectAnalyses
-[bundles]: Bundles
+[bundles_page]: Bundles

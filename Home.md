@@ -6,6 +6,7 @@ Welcome to the ICAv2 CLI Plugins Home Page
 - [Project Data](#project-data)
 - [Project Pipelines](#project-pipelines)
 - [Project Analyses](#project-analyses)
+- [Bundles](#bundles)
 
 
 ## Installation
@@ -72,8 +73,30 @@ This includes:
 * icav2 projectanalyses gantt-plot
   * Show a gantt plot of an analysis over time
 
+## Bundles
+
+For information on plugins for icav2 bundles please visit the [bundles_page][bundles_page]
+
+This includes:
+* icav2 bundles init                   
+  * Initialise a bundle
+* icav2 bundles get                    
+  * Get a bundle
+* icav2 bundles list                   
+  * List bundles
+* icav2 bundles add-data               
+  * Add data to a bundle
+* icav2 bundles add-pipeline           
+  * Add pipeline to a bundle
+* icav2 bundles release                
+  * Release a bundle
+* icav2 bundles add-bundle-to-project  
+  * Add a released bundle to a project
+
+
 [installation_page]: Installation
 [context_page]: ContextHandling
 [projectdata_page]: ProjectData
 [projectpipeline_page]: ProjectPipelines
 [projectanalyses_page]: ProjectAnalyses
+[bundles]: Bundles

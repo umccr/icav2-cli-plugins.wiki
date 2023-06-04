@@ -12,6 +12,9 @@
 - [Start CWL WES](#start-cwl-wes)
   - [GIF Example](#gif-example-2)
   - [Autocompletion](#autocompletion-3)
+- [Release](#release)
+  - [GIF Example](#gif-example-3)
+  - [Autocompletion](#autocompletion-4)
 
 ## Main usage
 
@@ -273,3 +276,36 @@ Example:
 ### Autocompletion
 
 Use the `<tab>` command to get the pipeline id or pipeline code
+
+
+## Release
+
+Release a project pipeline
+
+```
+Usage:
+    icav2 projectpipelines release help
+    icav2 projectpipelines release <pipeline_id>
+
+
+Description:
+    Release a pipeline (changes pipeline status from draft to release)
+
+Options:
+    <pipeline_id>           Required, the id of the pipeline to be released
+
+Environment:
+    ICAV2_BASE_URL (optional, defaults to ica.illumina.com)
+    ICAV2_PROJECT_ID (optional, taken from ~/.session.ica.yaml otherwise)
+
+Example:
+    icav2 projectpipelines release 6ec0a125-4e80-44f4-8312-0976a8bcd5d5
+```
+
+### GIF Example
+
+:construction:
+
+### Autocompletion
+
+N/A

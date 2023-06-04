@@ -5,5 +5,7 @@
   - [Project Data](ProjectData)
   - [Project Pipelines](ProjectPipelines)
   - [Project Analyses](ProjectAnalyses)
+  - [Bundles](Bundles)
 - Stories:
   - [Pipeline Deployments Via GitHub](pipeline-deployments-via-github)
+  - [Creating and Deploying Bundles in ICAv2](creating-bundles-in-icav2)

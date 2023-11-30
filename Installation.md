@@ -33,7 +33,7 @@ As next step, try `icav2 <tab>` for auto-completion subcommands.
 You may also install from source by cloning [this repo][this_repo]
 
 ```
-git clone https://github.com/umccr/icav2-cli-plugins
+git clone -b dev https://github.com/umccr/icav2-cli-plugins
 bash install.sh
 ```
 

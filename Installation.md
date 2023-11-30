@@ -19,8 +19,14 @@ icav2 --version
 You should now see:
 
 ```
-icav2 <version>
+$ icav2 --version
+  icav2-cli-plugins-version: v2.15.2--patch-f8a1279
+  libica module version: 2.3.0
+  icav2 version 2.19.0
 ```
+
+As next step, try `icav2 <tab>` for auto-completion subcommands.
+
 
 ## From source
 
@@ -36,7 +42,7 @@ and following the prompts.
 After refreshing your terminal, you can validate your installation with:
 
 ```
-icav2 <version>
+icav2 --version
 ```
 
 [this_repo]: https://github.com/umccr/icav2-cli-plugins

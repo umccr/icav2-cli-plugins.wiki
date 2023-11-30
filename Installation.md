@@ -19,7 +19,6 @@ icav2 --version
 You should now see:
 
 ```
-icav2-cli-plugins-version <version>
 icav2 <version>
 ```
 
@@ -37,7 +36,6 @@ and following the prompts.
 After refreshing your terminal, you can validate your installation with:
 
 ```
-icav2-cli-plugins-version <version>
 icav2 <version>
 ```
 

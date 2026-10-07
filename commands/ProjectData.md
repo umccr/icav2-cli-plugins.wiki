@@ -2,23 +2,23 @@
 - [Ls](#ls)
   - [Help](#help)
   - [Autocompletion](#autocompletion)
-  - [GIF Example](#gif-example)
+  - [Example](#example)
 - [View](#view)
   - [Usage](#usage)
   - [Autocompletion](#autocompletion-1)
-  - [GIF Example](#gif-example-1)
+  - [Example](#example-1)
 - [Find](#find)
   - [find usage](#find-usage)
   - [Autocompletion](#autocompletion-2)
-  - [GIF Example](#gif-example-2)
+  - [GIF Example](#gif-example)
 - [S3-Sync Commands](#s3-sync-commands)
   - [s3-sync-upload usage](#s3-sync-upload-usage)
   - [s3-sync-download usage](#s3-sync-download-usage)
-  - [GIF Example](#gif-example-3)
+  - [Example](#example-2)
   - [Autocompletion](#autocompletion-3)
 - [Create Download Script](#create-download-script)
   - [Usage](#usage-1)
-  - [GIF Example](#gif-example-4)
+  - [GIF Example](#gif-example-1)
   - [Autocompletion](#autocompletion-4)
 
 ## Main help
@@ -107,9 +107,21 @@ Example: icav2 projectdata ls /reference_data/
 
 Use the `<tab>` command to traverse through files and folders as you would with a regular file system
 
-### GIF Example
+### Example
 
-![gif_example](gifs/projectdata_ls.gif)
+List the contents of `/reference_data/` with the long-listing format:
+
+```bash
+icav2 projectdata ls --long-listing /reference_data/
+```
+
+```text
+Owner                 Modified              Size    Name
+--------------------  -------------------  ------  ----------------------
+john.doe@example.com  2023-11-02 09:14:21       -  dragen_hash_tables/
+john.doe@example.com  2023-11-02 09:15:03       -  hg38/
+john.doe@example.com  2023-10-29 17:42:10  1.2 KiB  README.md
+```
 
 ## View
 
@@ -147,9 +159,21 @@ Example: icav2 projectdata view /output_data/tiny.fastq.gz | zcat | head
 Use the `<tab>` command to traverse through files and folders as you would with a regular file system
 
 
-### GIF Example
+### Example
 
-![gif_example](gifs/projectdata_view.gif)
+Stream a gzipped FASTQ straight from the project and preview the first few lines without
+downloading it first:
+
+```bash
+icav2 projectdata view /output_data/tiny.fastq.gz | zcat | head -n 4
+```
+
+```text
+@SEQ_ID_0001
+GATTTGGGGTTCAAAGCAGTATCGATCAAATAGTAAATCCATTTGTTCAAC
++
+IIIIIIIIIIIIIIIIIIIIIIIIIIIIII9IG9ICIIIIIIIIIIIIIII
+```
 
 ## Find
 
@@ -301,9 +325,25 @@ Examples: icav2 projectdata s3-sync-download /test_data/outputs/ $HOME/outputs/
 ```
 
 
-### GIF Example
+### Example
 
-![s3-sync-upload-gif](gifs/s3_sync_upload.gif)
+Upload a local directory of inputs to a project folder:
+
+```bash
+icav2 projectdata s3-sync-upload $HOME/test_inputs/ /test_data/inputs/
+```
+
+```text
+upload: test_inputs/sampleA_R1.fastq.gz to s3://stratus-gds-aps2/.../test_data/inputs/sampleA_R1.fastq.gz
+upload: test_inputs/sampleA_R2.fastq.gz to s3://stratus-gds-aps2/.../test_data/inputs/sampleA_R2.fastq.gz
+upload: test_inputs/samplesheet.csv to s3://stratus-gds-aps2/.../test_data/inputs/samplesheet.csv
+```
+
+Preview what would be uploaded first by passing `--dryrun` straight through to `aws s3 sync`:
+
+```bash
+icav2 projectdata s3-sync-upload $HOME/test_inputs/ /test_data/inputs/ --s3-sync-arg --dryrun
+```
 
 ### Autocompletion
 

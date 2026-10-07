@@ -52,9 +52,9 @@ For information on plugins for icav2 projectpipelines, please visit the [project
 This includes:
 * icav2 projectpipeline create-cwl-workflow-from-zip
   * Given a zip file, create a cwl workflow in the current project context
-* icav2 projectpipeline create-cwl-wes-input-template
-  * Create a CWL WES input template for a given pipeline id or pipeline code
-* icav2 projectpipeline start-cwl-wes
+* icav2 projectpipeline create-wes-input-template
+  * Create a WES input template for a given pipeline id or pipeline code
+* icav2 projectpipeline start-wes
   * Start a pipeline analysis from an input template
 
 ## Project Analyses

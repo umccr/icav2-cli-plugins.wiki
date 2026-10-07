@@ -7,10 +7,10 @@
   - [Autocompletion](#autocompletion-1)
   - [GIF Example](#gif-example-1)
 - [List Analysis Steps](#list-analysis-steps)
-  - [GIF Example](#gif-example-2)
+  - [Example](#example)
   - [Autocompletion](#autocompletion-2)
 - [Get Analysis Step Logs](#get-analysis-step-logs)
-  - [GIF Example](#gif-example-3)
+  - [Example](#example-1)
   - [Autocompletion](#autocompletion-3)
 - [Gantt Plot](#gantt-plot)
   - [Example](#example)
@@ -144,9 +144,21 @@ Example:
     icav2 projectanalyses list-analysis-steps <analysis_id>
 ```
 
-### GIF Example
+### Example
 
-![list-analysis-steps](gifs/list_analysis_steps.gif)
+List the steps of a running or completed analysis:
+
+```bash
+icav2 projectanalyses list-analysis-steps fc79803f-9ae4-4a04-ade7-d8d6bbb54aee
+```
+
+```text
+Step Name                 Status     Start                 Duration
+------------------------  ---------  --------------------  ---------
+run_dragen_somatic_step   DONE       2023-03-15 09:16:02   1h 42m
+run_dragen_qc_step        DONE       2023-03-15 10:58:11   11m
+create_dummy_file_step    DONE       2023-03-15 11:09:30   3s
+```
 
 ### Autocompletion
 
@@ -187,9 +199,30 @@ Example:
     icav2 projectanalyses get-analysis-step-logs abcd12345 --step-name cwltool --stderr --output-path cwltool-debug-logs.txt
 ```
 
-### GIF Example
+### Example
 
-![list-analysis-steps](gifs/get_analysis_step.gif)
+Fetch the stdout for a named step (use the step names reported by `list-analysis-steps`):
+
+```bash
+icav2 projectanalyses get-analysis-step-logs fc79803f-9ae4-4a04-ade7-d8d6bbb54aee \
+  --step-name run_dragen_somatic_step \
+  --stdout
+```
+
+```text
+[2023-03-15 09:16:04] DRAGEN starting
+[2023-03-15 09:16:04] Loading reference hash table ...
+[2023-03-15 10:57:58] DRAGEN complete. Exit code 0
+```
+
+To capture the cwltool debug logs instead, pass `--step-name cwltool` and write them to a file:
+
+```bash
+icav2 projectanalyses get-analysis-step-logs fc79803f-9ae4-4a04-ade7-d8d6bbb54aee \
+  --step-name cwltool \
+  --stderr \
+  --output-path cwltool-debug-logs.txt
+```
 
 ### Autocompletion
 

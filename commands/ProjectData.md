@@ -77,23 +77,25 @@ Use the --long-listing, --time, and --reverse commands to sort your output.
 ```text
 Usage:
     icav2 projectdata ls help
-    icav2 projectdata ls [-l | --long-listing]
-                         [-t | --time]
-                         [-r | --reverse]
-    icav2 projectdata ls <data_path>
+    icav2 projectdata ls [<data_path>]
                          [-l | --long-listing]
                          [-t | --time]
                          [-r | --reverse]
+                         [--include-linked]
+                         [--case-insensitive]
 
 
 Description:
     List data in directory, similar to ls in a posix file system
 
 Options:
-    <data_path>             Optional, data path, defaults to '/'
+    <data_path>             Optional, data path, defaults to '/'.
+                            May also specify a folder id or an icav2 uri
     -l, --long-listing      Optional, use long-listing format to show owner, modification timestamp and size
     -t, --time              Optional, sort items by time
     -r, --reverse           Optional, reverse order
+    --include-linked        Optional, include data linked into the project (top directory only)
+    --case-insensitive      Optional, use case-insensitive sorting
 
 Environment variables:
     ICAV2_BASE_URL           Optional, default set as https://ica.illumina.com/ica/rest

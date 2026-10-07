@@ -1,17 +1,35 @@
 Welcome to the ICAv2 CLI Plugins Home Page
 
-- [Installation](#installation)
+- [Installation](Installation)
+- [Configuration (Profiles)](Configuration)
 - [Legend](#legend)
-- [Context Handling](#context-handling)
-- [Project Data](#project-data)
-- [Project Pipelines](#project-pipelines)
-- [Project Analyses](#project-analyses)
-- [Bundles](#bundles)
+- [Context Handling](ContextHandling)
+- [Project Data](ProjectData)
+- [Project Pipelines](ProjectPipelines)
+- [Project Analyses](ProjectAnalyses)
+- [Bundles](Bundles)
 
 
 ## Installation
 
 Please head to the [installation page][installation_page] for instructions on how to install this plugin.
+
+## Configuration
+
+The CLI uses **AWS CLI-style named profiles** stored in `~/.icav2-cli-plugins/config`. See the [Configuration page][configuration_page] for full details on profile setup and usage.
+
+Quick start after installation:
+
+```bash
+# Configure your default profile
+icav2 configure set
+
+# Or configure a named profile
+icav2 configure set production
+
+# List all profiles
+icav2 configure list
+```
 
 ## Legend
 
@@ -22,7 +40,9 @@ Please head to the [installation page][installation_page] for instructions on ho
 
 ## Context Handling
 
-For information on icav2 context handling, please visit the [context page][context_page].
+For information on switching project contexts within a terminal, please visit the [context page][context_page].
+
+> **Note:** Credentials and the default project are managed with the profile-based configuration (`icav2 configure set`). See the [Configuration page][configuration_page].
 
 This includes:
 
@@ -95,6 +115,7 @@ This includes:
 
 
 [installation_page]: Installation
+[configuration_page]: Configuration
 [context_page]: ContextHandling
 [projectdata_page]: ProjectData
 [projectpipeline_page]: ProjectPipelines

@@ -1,52 +1,129 @@
+# Installation
+
+- [Prerequisites](#prerequisites)
 - [From release (recommended)](#from-release-recommended)
 - [From source](#from-source)
+- [Post-installation setup](#post-installation-setup)
 
+## Prerequisites
+
+You should have the following applications installed before continuing:
+
+* `python3` (3.12 or later)
+* `curl` (7.76 or later)
+* `jq` (1.6 or later)
+* `yq` (4.18 or later)
+* `aws`
+* `gh`
+
+MacOS users should also install `coreutils` via `brew install coreutils`.
+
+> **Note:** The `icav2` CLI binary is no longer required as a prerequisite. The installer downloads and bundles it automatically.
 
 ## From release (recommended)
 
-Step 1: Please head to the [releases page][releases_page] to download the release bundle.  
+Step 1: Head to the [releases page][releases_page] to download the release bundle.  
 
-Step 2: Unzip bundle and run 'install.sh' from inside the extracted directory
+Step 2: Unzip the bundle and run `install.sh` from inside the extracted directory.
 
-Step 3: Copy the prompt into your rc file and reload your terminal.  
-
-Step 4: Confirm the installation by running
-
-```
-icav2 --version
-```
-
-You should now see:
-
-```
-$ icav2 --version
-  icav2-cli-plugins-version: v2.15.2--patch-f8a1279
-  libica module version: 2.3.0
-  icav2 version 2.19.0
-```
-
-As next step, try `icav2 <tab>` for auto-completion subcommands.
-
-
-## From source
-
-You may also install from source by cloning [this repo][this_repo]
-
-```
-git clone -b dev https://github.com/umccr/icav2-cli-plugins
+```bash
+tar -xzf icav2-cli-plugins-*.tar.gz
+cd icav2-cli-plugins-*/
 bash install.sh
 ```
 
-and following the prompts.  
+Step 3: Add the source line to your shell rc file (the installer will print the exact line):
 
-After refreshing your terminal, you can validate your installation with:
+```bash
+# Add to ~/.bashrc or ~/.zshrc:
+. "${HOME}/.icav2-cli-plugins/source.sh"
+```
+
+Step 4: Reload your terminal, then confirm the installation:
+
+```bash
+icav2 version
+```
+
+### Installer options
+
+| Flag | Description |
+|------|-------------|
+| `--install-pandoc` | Install pandoc (required for `icav2 projectpipelines create-cwl-from-zip`) |
+| `--no-autocompletion` | Skip autocompletion setup (for CI environments) |
+| `--skip-binary` | Skip downloading the icav2 binary (use if already available) |
+
+### What the installer creates
 
 ```
-icav2 --version
+~/.icav2-cli-plugins/
+├── config                    # Profile configuration (INI format, mode 0600)
+├── bin/
+│   ├── icav2                 # Python CLI wrapper (entry point)
+│   └── _icav2                # Bundled icav2 binary (mode 0755)
+├── cache/                    # Token cache directory (per-profile)
+├── pyenv/                    # Python virtual environment
+├── autocompletion/           # Bash/zsh completion scripts
+└── source.sh                 # Script to source in your rc file
 ```
 
-[this_repo]: https://github.com/umccr/icav2-cli-plugins
+### Upgrading from an older installation
+
+If you have an existing `~/.icav2-cli-plugins/tenants/` directory from a previous installation, the installer will prompt you to migrate. The old directory is **not removed** so you can migrate at your own pace.
+
+To create a profile, run:
+
+```bash
+icav2 configure set <profile_name>
+```
+
+Provide the same API key and server URL you used previously. See the [Configuration page](Configuration) for details.
+
+## From source
+
+Clone the repository and run the installer:
+
+```bash
+git clone https://github.com/umccr/icav2-cli-plugins
+cd icav2-cli-plugins
+bash install.sh
+```
+
+Follow the prompts, then add the source line to your rc file as instructed.
+
+After reloading your terminal:
+
+```bash
+icav2 version
+```
+
+## Post-installation setup
+
+After installation, configure at least one profile:
+
+```bash
+# Interactive setup — prompts for server URL, API key, and default project
+icav2 configure set
+```
+
+This creates or updates `~/.icav2-cli-plugins/config` with your credentials.
+
+To set up multiple named profiles:
+
+```bash
+icav2 configure set production
+icav2 configure set staging
+```
+
+Then switch between them with:
+
+```bash
+export ICAV2_PROFILE=production
+# or
+icav2 --profile staging projectdata ls /
+```
+
+See the [Configuration page](Configuration) for full details.
+
+
 [releases_page]: https://github.com/umccr/icav2-cli-plugins/releases
-
-
-

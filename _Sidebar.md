@@ -1,5 +1,6 @@
 - [Home](Home)
 - [Installation](Installation)
+- [Configuration (Profiles)](Configuration)
 - Plugins:
   - [Context Handling](ContextHandling)
   - [Project Data](ProjectData)

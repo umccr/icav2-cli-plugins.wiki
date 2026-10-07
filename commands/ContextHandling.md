@@ -1,24 +1,27 @@
-- [Local contexts](#local-contexts)
+# Context Handling
+
+> **Note:** Credentials and the default project are now managed with the profile-based
+> configuration system (`icav2 configure set`). See [Configuration](Configuration) for the
+> supported workflow. This page covers switching the *project* context within a terminal
+> session with `icav2 projects enter`.
+
+- [Local project contexts](#local-project-contexts)
   - [Help page](#help-page)
   - [Enter a context locally](#enter-a-context-locally)
   - [Enter a context globally](#enter-a-context-globally)
   - [Autocompletion](#autocompletion)
-  - [GIF Example](#gif-example)
-- [Multi Tenancy handling](#multi-tenancy-handling)
-  - [Tenants Init](#tenants-init)
-  - [Tenants List](#tenants-list)
-  - [Tenants Enter](#tenants-enter)
-  - [Tenants Set Default Project](#tenants-set-default-project)
-  - [Tenants Set Default Tenant](#tenants-set-default-tenant)
+  - [Example](#example)
+- [Switching tenants](#switching-tenants)
 
-## Local contexts
+## Local project contexts
 
 The icav2 cli binary uses the `~/.icav2/.session.ica.yaml` file to handle project contexts by
-setting the 'project-id' key.  
+setting the 'project-id' key.
 
 This can cause conflicts for users working in multiple contexts in separate terminal sessions.
 
-With the icav2 cli plugin we can work around this by masking icav2 projects enter as a function instead.  
+With the icav2 cli plugin we can work around this by masking `icav2 projects enter` as a function
+that updates the `ICAV2_PROJECT_ID` env var for the current terminal instead.
 
 ### Help page
 
@@ -46,9 +49,9 @@ icav2 projects enter <project_name>
 
 ### Enter a context globally
 
-You can still enter contexts globally, as one would with the original icav2 projects enter command.  
+You can still enter contexts globally, as one would with the original icav2 projects enter command.
 
-Use the `-g` option to enter the context in all terminals.  
+Use the `-g` option to enter the context in all terminals.
 
 Note this will NOT affect existing terminals with the env var ICAV2_PROJECT_ID set.
 
@@ -56,71 +59,42 @@ Note this will NOT affect existing terminals with the env var ICAV2_PROJECT_ID s
 icav2 projects enter -g <project_name>
 ```
 
-### Autocompletion 
+### Autocompletion
 
-You can press `<tab>` to produce a list of available project contexts  
+You can press `<tab>` to produce a list of available project contexts
 
-### GIF Example
+### Example
 
-![enter_project](gifs/projects_enter.gif)
+Enter the `playground_v2` project in the current terminal, then confirm the context by
+listing the project root:
 
-## Multi Tenancy handling
-
-### Tenants Init
-
-Register a tenant with the icav2 cli plugins.  
-
-```
-icav2 tenants init <tenant_name>
+```bash
+icav2 projects enter playground_v2
+icav2 projectdata ls /
 ```
 
-This command will ask for an api key for the given tenant This stores an api-key under a user-access-only folder in the plugins repository.  
-
-This api key is used to generate tokens for this tenant. 
-
-
-### Tenants List
-
-List registered tenants 
-
-```
-icav2 tenants list
+```text
+reference_data/
+test_data/
 ```
 
-### Tenants Enter
+## Switching tenants
 
-Enter a tenant in your terminal.
+Credentials for each tenant are stored as a named profile in `~/.icav2-cli-plugins/config`.
+Configure one profile per tenant with `icav2 configure set <profile_name>`, then switch between
+them with the `--profile` flag or the `ICAV2_PROFILE` environment variable:
 
-This will update the ICAV2_ACCESS_TOKEN env var for your terminal. 
+```bash
+# Configure a profile per tenant (prompts for server URL, API key, tenant and project name)
+icav2 configure set production
+icav2 configure set staging
 
-Use the `-g` option to enter the context in all terminals and future terminals.  
+# Use a profile for a single command
+icav2 --profile production projectdata ls /
 
-Note this will NOT affect existing terminals with the env var ICAV2_ACCESS_TOKEN set.  
-
-```
-icav2 tenants enter <tenant_name>
-```
-
-### Tenants Set Default Project
-
-Set the default project to enter when entering a tenant
-
-This will add the project-id key to your tenant folder .session.ica.yaml file.  
-
-This will also mean the ICAV2_PROJECT_ID env var is updated when running `icav2 tenants enter`.  
-
-```
-icav2 tenants set-default-project <tenant_name> --project-name <project_name>
+# Or select a profile for the whole terminal session
+export ICAV2_PROFILE=production
+icav2 projectdata ls /
 ```
 
-### Tenants Set Default Tenant
-
-Set the default tenant. 
-
-This will overwrite the values in `$HOME/.icav2/config.yaml`.  
-
-This will not affect any existing terminals with the ICAV2_ACCESS_TOKEN env var set.  
-
-```
-icav2 tenants set-default-tenant <tenant_name>
-```
+See the [Configuration page](Configuration) for the full profile reference.

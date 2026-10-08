@@ -1,75 +1,109 @@
 # Context Handling
 
-> **Note:** Credentials and the default project are now managed with the profile-based
-> configuration system (`icav2 configure set`). See [Configuration](Configuration) for the
-> supported workflow. This page covers switching the *project* context within a terminal
-> session with `icav2 projects enter`.
+> **Note:** `icav2 projects enter` is **deprecated and no longer functional**. It no longer sets
+> any context. Credentials, the ICA server, and the project context are now managed entirely
+> through the profile-based configuration system (`icav2 configure set`). This page describes the
+> single supported way to set and switch context.
 
-- [Local project contexts](#local-project-contexts)
-  - [Help page](#help-page)
-  - [Enter a context locally](#enter-a-context-locally)
-  - [Enter a context globally](#enter-a-context-globally)
-  - [Autocompletion](#autocompletion)
-  - [Example](#example)
+- [How context is resolved](#how-context-is-resolved)
+- [Configure a profile](#configure-a-profile)
+  - [Generate encryption keys (optional)](#generate-encryption-keys-optional)
+  - [List configured profiles](#list-configured-profiles)
+- [Set the active context](#set-the-active-context)
+  - [For a single command](#for-a-single-command)
+  - [For the whole terminal session](#for-the-whole-terminal-session)
+- [Resolution precedence](#resolution-precedence)
+- [Example](#example)
 - [Switching tenants](#switching-tenants)
 
-## Local project contexts
+## How context is resolved
 
-The icav2 cli binary uses the `~/.icav2/.session.ica.yaml` file to handle project contexts by
-setting the 'project-id' key.
+Each profile stores the ICA server URL, API key, and the default project for that context in a
+single INI-style file at `~/.icav2-cli-plugins/config`. Instead of mutating a shared session file,
+the plugin resolves the active profile (and therefore the active project) per invocation. This lets
+you work in multiple contexts across separate terminals without them conflicting.
 
-This can cause conflicts for users working in multiple contexts in separate terminal sessions.
+See the [Configuration](Configuration) page for the full profile reference.
 
-With the icav2 cli plugin we can work around this by masking `icav2 projects enter` as a function
-that updates the `ICAV2_PROJECT_ID` env var for the current terminal instead.
+## Configure a profile
 
-### Help page
-
-```text
-Usage: icav2 projects enter [projectname] [--global] [--help]
-This command sets the project context for future commands by updating
-the ICAV2_PROJECT_ID env var.  If you wish to set the project id globally, please
-use the --global parameter
-
-Example:
-  icav2 projects enter playground_v2
-
-Parameters:
-  -g, --global set project id globally
-  -h, --help   help for enter
-```
-
-### Enter a context locally
-
-Use the following code to enter a context in your current terminal
-
-```
-icav2 projects enter <project_name>
-```
-
-### Enter a context globally
-
-You can still enter contexts globally, as one would with the original icav2 projects enter command.
-
-Use the `-g` option to enter the context in all terminals.
-
-Note this will NOT affect existing terminals with the env var ICAV2_PROJECT_ID set.
-
-```
-icav2 projects enter -g <project_name>
-```
-
-### Autocompletion
-
-You can press `<tab>` to produce a list of available project contexts
-
-### Example
-
-Enter the `playground_v2` project in the current terminal, then confirm the context by
-listing the project root:
+Create or update a profile with `icav2 configure set`. With no name it configures the `default`
+profile; pass a name to configure a named profile. The command prompts for the ICA server URL, API
+key, tenant name, and project name, validates the API key, and resolves the project name to a
+project ID before saving.
 
 ```bash
-icav2 projects enter playground_v2
+# Configure the default profile
+icav2 configure set
+
+# Configure a named profile
+icav2 configure set playground_v2
+```
+
+### Generate encryption keys (optional)
+
+To store the API key encrypted rather than in plain text, generate an RSA key pair first. The keys
+are detected automatically from the default location during `configure set`.
+
+```bash
+icav2 configure generate-keys
+```
+
+### List configured profiles
+
+```bash
+icav2 configure list
+```
+
+## Set the active context
+
+Switching context means selecting which profile is active. There are two ways to do this.
+
+### For a single command
+
+Use the `--profile` flag to select a profile for one invocation:
+
+```bash
+icav2 --profile playground_v2 projectdata ls /
+```
+
+### For the whole terminal session
+
+Export `ICAV2_PROFILE` to select a profile for every subsequent command in the terminal:
+
+```bash
+export ICAV2_PROFILE=playground_v2
+icav2 projectdata ls /
+```
+
+## Resolution precedence
+
+When the plugin determines which profile to load, sources are applied highest to lowest:
+
+| Priority | Source |
+|----------|--------|
+| 1 | `--profile` CLI flag |
+| 2 | `ICAV2_PROFILE` env var |
+| 3 | `ICAV2_TENANT_NAME` env var (backward compatibility, treated as a profile name) |
+| 4 | `[default]` profile in the config file |
+
+On top of the selected profile, the environment variables `ICAV2_ACCESS_TOKEN`, `ICAV2_PROJECT_ID`,
+and `ICAV2_BASE_URL` override the corresponding profile values. For example, setting
+`ICAV2_PROJECT_ID` switches the project context without changing the active profile:
+
+```bash
+export ICAV2_PROFILE=playground_v2
+export ICAV2_PROJECT_ID=<another-project-uuid>
+icav2 projectdata ls /   # Uses the playground_v2 profile but targets a different project
+```
+
+## Example
+
+Select the `playground_v2` profile for the current terminal, then confirm the context by listing
+the project root:
+
+```bash
+export ICAV2_PROFILE=playground_v2
 icav2 projectdata ls /
 ```
 

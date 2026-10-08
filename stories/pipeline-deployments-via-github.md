@@ -3,29 +3,32 @@
 
 We use a tag to push a release to GitHub (see [cwl-ica releases page][cwl_ica_releases_page] for more info).
 
-## Enter our project in icav2
+## Set our project context in icav2
 
-Use the wrapper to enter our project
+Context is set through a configured profile. If you have not configured the `playground_v2`
+profile yet, run `icav2 configure set playground_v2` once (it prompts for the server URL, API key,
+tenant, and project name). Then select the profile for this terminal session:
 
 ```bash
-icav2 projects enter playground_v2
+export ICAV2_PROFILE=playground_v2
 ```
 
-Note: Try out the tab completion to auto-populate the available projects on the cli 
+All subsequent `icav2` commands in this terminal run against the `playground_v2` project. You can
+confirm the context by listing the project root:
 
-```
-ICAV2_PROJECT_ID env var now set to '9c20aeb0-f780-4e9a-ac42-739b30ed91f3'
+```bash
+icav2 projectdata ls /
 ```
 
 
 
 ## Add pipeline to an ICAv2 Project
 
-We can then create a pipeline on ICAv2 via the [create-cwl-workflow-from-github-release][create_cwl_workflow_from_github_release] projectpipeline subcommand.
+We can then create a pipeline on ICAv2 via the [create-cwl-pipeline-from-github-release][create_cwl_pipeline_from_github_release] projectpipeline subcommand.
 
 ```
 dragen_somatic_pipeline_id="$( \
-  icav2 projectpipelines create-cwl-workflow-from-github-release \
+  icav2 projectpipelines create-cwl-pipeline-from-github-release \
     "https://github.com/umccr/cwl-ica/releases/tag/dragen-somatic-pipeline%2F4.0.3__1678788108" \
     --json | \
   jq --raw-output \
@@ -53,15 +56,15 @@ And `dragen_somatic_pipeline_id` is set to "2e8e88a3-7c87-46e0-b838-314fb0f6d6e7
 
 ## Create WES template
 
-Create create-cwl-wes-input-template webscrapes information to collect inputs and cwltool overrides from GitHub.
+`create-wes-input-template` webscrapes information to collect inputs and cwltool overrides from GitHub.
 
-See [create-cwl-wes-input-template wiki][create_cwl_wes_input_template] for more info.
+See [create-wes-input-template wiki][create_wes_input_template] for more info.
 
-```yaml
-icav2 projectpipelines create-cwl-wes-input-template \
+```bash
+icav2 projectpipelines create-wes-input-template \
   --user-reference "dragen_somatic_test_workflow" \
-  --pipeline-id "${dragen_somatic_pipeline_id}" \
-  --output-parent-folder-path "/test_data/test_illumina_somatic_test_data/HCC1187/outputs/" \
+  --pipeline "${dragen_somatic_pipeline_id}" \
+  --analysis-output "icav2://playground_v2/test_data/test_illumina_somatic_test_data/HCC1187/outputs/" \
   --output-template-yaml-path "dragen_somatic_test.input-wes.yaml"
 ```
 
@@ -287,10 +290,10 @@ inputs:
 
 ```shell
 dragen_somatic_analysis_id="$( \
-  icav2 projectpipelines start-cwl-wes \
+  icav2 projectpipelines start-wes \
     --launch-yaml dragen_somatic_test.input-wes.yaml \
-    --create-cwl-analysis-json-output-path launch_somatic_analysis.json \
-    --pipeline-id "${dragen_somatic_pipeline_id}" \
+    --create-analysis-json-output-path launch_somatic_analysis.json \
+    --pipeline "${dragen_somatic_pipeline_id}" \
     --json | \
   jq --raw-output \
    '.analysis_id' \
@@ -311,7 +314,7 @@ Yields
 With _dragen_somatic_analysis_id_ set to _fc79803f-9ae4-4a04-ade7-d8d6bbb54aee_
 
 This also creates the file _launch_somatic_analysis_json.json_ file from the 
-*--create-cwl-analysis-json-output-path* parameter that represents the
+*--create-analysis-json-output-path* parameter that represents the
 payload used to create the analysis.  
 
 This is helpful for reproducibility and is shown below
@@ -623,6 +626,6 @@ Options:
 
 
 [cwl_ica_releases_page]: https://github.com/umccr/cwl-ica/releases
-[create_cwl_workflow_from_github_release]: https://github.com/umccr/icav2-cli-plugins/wiki/ProjectPipelines#create-cwl-workflow-from-github-release
-[create_cwl_wes_input_template]: https://github.com/umccr/icav2-cli-plugins/wiki/ProjectPipelines#create-cwl-wes-input-template
-[start_cwl_wes]: https://github.com/umccr/icav2-cli-plugins/wiki/ProjectPipelines#start-cwl-wes
+[create_cwl_pipeline_from_github_release]: https://github.com/umccr/icav2-cli-plugins/wiki/ProjectPipelines#create-cwl-pipeline-from-github-release
+[create_wes_input_template]: https://github.com/umccr/icav2-cli-plugins/wiki/ProjectPipelines#create-wes-input-template
+[start_wes]: https://github.com/umccr/icav2-cli-plugins/wiki/ProjectPipelines#start-wes

@@ -40,14 +40,14 @@ icav2 configure list
 
 ## Context Handling
 
-For information on switching project contexts within a terminal, please visit the [context page][context_page].
+For information on setting and switching project contexts, please visit the [context page][context_page].
 
-> **Note:** Credentials and the default project are managed with the profile-based configuration (`icav2 configure set`). See the [Configuration page][configuration_page].
+> **Note:** `icav2 projects enter` is deprecated and no longer functional. Credentials, the ICA server, and the project context are managed with the profile-based configuration (`icav2 configure set`). See the [Configuration page][configuration_page].
 
 This includes:
 
-* icav2 projects enter
-  * For switching project contexts within a single terminal
+* Selecting a profile with the `--profile` flag or the `ICAV2_PROFILE` env var
+  * For setting or switching project contexts per command or per terminal
 
 ## Project Data
 

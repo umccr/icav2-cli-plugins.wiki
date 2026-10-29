@@ -168,13 +168,10 @@ icav2 configure set-tenant umccr
 
 ### icav2 configure set-profile
 
-Interactively configure a **profile** (project context). Prompts for the tenant name (which must already exist) and the project name, resolves the project name to a project id using the tenant's credentials, and saves the profile.
+Interactively configure a **profile** (project context). The profile name is a required argument. Prompts for the tenant name (which must already exist) and the project name, resolves the project name to a project id using the tenant's credentials, and saves the profile.
 
 ```bash
-# Configure the default profile
-icav2 configure set-profile
-
-# Configure a named profile
+# Configure a named profile (the profile name is required)
 icav2 configure set-profile staging
 ```
 
@@ -196,7 +193,7 @@ icav2 configure generate-keys
 icav2 configure set-tenant umccr
 
 # 3. Configure one profile per project, all pointing at that tenant
-icav2 configure set-profile            # default profile
+icav2 configure set-profile default
 icav2 configure set-profile staging
 ```
 
@@ -204,11 +201,15 @@ icav2 configure set-profile staging
 
 Print shell `export` statements for a profile so its context can be loaded into the current shell (for example to hand off to the bundled `icav2` binary, scripts, or CI).
 
-```bash
-icav2 configure export <profile>
+The profile is resolved from (highest precedence first): the optional `<profile>` positional argument, then the `ICAV2_PROFILE` environment variable. If neither is set, the `[default]` profile is used.
 
-# Load the exports directly into the current shell
+```bash
+# Explicit profile (positional overrides ICAV2_PROFILE)
 eval "$(icav2 configure export staging)"
+
+# Or rely on ICAV2_PROFILE
+export ICAV2_PROFILE=staging
+eval "$(icav2 configure export)"
 ```
 
 Four lines are emitted. `ICAV2_BASE_URL` is derived from the tenant's `server_url` as `https://<server-url>/ica/rest`:
@@ -286,6 +287,6 @@ These environment variables take precedence over resolved profile/tenant values:
 | Deprecated | Use instead |
 |------------|-------------|
 | `icav2 configure set` | `icav2 configure set-tenant` (credentials) **and** `icav2 configure set-profile` (project context) |
-| `icav2 tokens export` | `icav2 configure export <profile>` |
+| `icav2 tokens export` | `icav2 configure export [<profile>]` (profile from the positional arg or `ICAV2_PROFILE`) |
 
 Both deprecated commands still run but print a deprecation warning. New setups should use the two-level tenant/profile commands described above.

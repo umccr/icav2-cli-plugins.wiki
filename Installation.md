@@ -106,8 +106,8 @@ After installation, configure a tenant (credentials) and at least one profile (p
 # Step 1: tenant credentials — prompts for server URL and API key
 icav2 configure set-tenant umccr
 
-# Step 2: project context — prompts for tenant name and project name
-icav2 configure set-profile
+# Step 2: project context — profile name is required; prompts for tenant name and project name
+icav2 configure set-profile default
 ```
 
 This creates or updates `~/.icav2-cli-plugins/config`. Credentials are stored once on the tenant and shared by every profile that points at it.

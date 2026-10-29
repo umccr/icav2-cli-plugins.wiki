@@ -24,8 +24,8 @@ Quick start after installation:
 # Configure the tenant once (credentials)
 icav2 configure set-tenant umccr
 
-# Configure a profile per project (points at the tenant)
-icav2 configure set-profile              # default profile
+# Configure a profile per project (points at the tenant; profile name required)
+icav2 configure set-profile default
 icav2 configure set-profile production
 
 # List all profiles

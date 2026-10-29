@@ -5,9 +5,10 @@ We use a tag to push a release to GitHub (see [cwl-ica releases page][cwl_ica_re
 
 ## Set our project context in icav2
 
-Context is set through a configured profile. If you have not configured the `playground_v2`
-profile yet, run `icav2 configure set playground_v2` once (it prompts for the server URL, API key,
-tenant, and project name). Then select the profile for this terminal session:
+Context is set through a configured profile. If you have not set up the `playground_v2` profile
+yet, configure the tenant once with `icav2 configure set-tenant <tenant_name>` (prompts for the
+server URL and API key), then `icav2 configure set-profile playground_v2` (prompts for the tenant
+name and project name). Then select the profile for this terminal session:
 
 ```bash
 export ICAV2_PROFILE=playground_v2

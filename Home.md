@@ -1,7 +1,7 @@
 Welcome to the ICAv2 CLI Plugins Home Page
 
 - [Installation](Installation)
-- [Configuration (Profiles)](Configuration)
+- [Configuration (Tenants & Profiles)](Configuration)
 - [Legend](#legend)
 - [Context Handling](ContextHandling)
 - [Project Data](ProjectData)
@@ -16,19 +16,23 @@ Please head to the [installation page][installation_page] for instructions on ho
 
 ## Configuration
 
-The CLI uses **AWS CLI-style named profiles** stored in `~/.icav2-cli-plugins/config`. See the [Configuration page][configuration_page] for full details on profile setup and usage.
+The CLI uses an **AWS CLI-style, two-level tenant + profile configuration** stored in `~/.icav2-cli-plugins/config`. Credentials live in a tenant section (shared across that tenant's projects, with a user-scoped token) and each project context lives in a profile that points at a tenant. See the [Configuration page][configuration_page] for full details.
 
 Quick start after installation:
 
 ```bash
-# Configure your default profile
-icav2 configure set
+# Configure the tenant once (credentials)
+icav2 configure set-tenant umccr
 
-# Or configure a named profile
-icav2 configure set production
+# Configure a profile per project (points at the tenant)
+icav2 configure set-profile              # default profile
+icav2 configure set-profile production
 
 # List all profiles
 icav2 configure list
+
+# Export a profile's context into the current shell
+eval "$(icav2 configure export production)"
 ```
 
 ## Legend
@@ -42,7 +46,7 @@ icav2 configure list
 
 For information on setting and switching project contexts, please visit the [context page][context_page].
 
-> **Note:** `icav2 projects enter` is deprecated and no longer functional. Credentials, the ICA server, and the project context are managed with the profile-based configuration (`icav2 configure set`). See the [Configuration page][configuration_page].
+> **Note:** `icav2 projects enter` is deprecated and no longer functional. Credentials, the ICA server, and the project context are managed with the two-level tenant/profile configuration (`icav2 configure set-tenant` and `icav2 configure set-profile`). See the [Configuration page][configuration_page].
 
 This includes:
 
@@ -70,7 +74,7 @@ This includes:
 For information on plugins for icav2 projectpipelines, please visit the [projectpipeline_page][projectpipeline_page]
 
 This includes:
-* icav2 projectpipeline create-cwl-workflow-from-zip
+* icav2 projectpipeline create-cwl-pipeline-from-zip
   * Given a zip file, create a cwl workflow in the current project context
 * icav2 projectpipeline create-wes-input-template
   * Create a WES input template for a given pipeline id or pipeline code

@@ -57,11 +57,11 @@ icav2 version
 
 ```
 ~/.icav2-cli-plugins/
-├── config                    # Profile configuration (INI format, mode 0600)
+├── config                    # Tenant + profile configuration (INI format, mode 0600)
 ├── bin/
 │   ├── icav2                 # Python CLI wrapper (entry point)
 │   └── _icav2                # Bundled icav2 binary (mode 0755)
-├── cache/                    # Token cache directory (per-profile)
+├── keys/                     # RSA keys for encrypting stored secrets (optional)
 ├── pyenv/                    # Python virtual environment
 ├── autocompletion/           # Bash/zsh completion scripts
 └── source.sh                 # Script to source in your rc file
@@ -71,10 +71,11 @@ icav2 version
 
 If you have an existing `~/.icav2-cli-plugins/tenants/` directory from a previous installation, the installer will prompt you to migrate. The old directory is **not removed** so you can migrate at your own pace.
 
-To create a profile, run:
+To set up credentials and a project context, configure the tenant once and then a profile:
 
 ```bash
-icav2 configure set <profile_name>
+icav2 configure set-tenant <tenant_name>
+icav2 configure set-profile <profile_name>
 ```
 
 Provide the same API key and server URL you used previously. See the [Configuration page](Configuration) for details.
@@ -99,20 +100,23 @@ icav2 version
 
 ## Post-installation setup
 
-After installation, configure at least one profile:
+After installation, configure a tenant (credentials) and at least one profile (project context):
 
 ```bash
-# Interactive setup — prompts for server URL, API key, and default project
-icav2 configure set
+# Step 1: tenant credentials — prompts for server URL and API key
+icav2 configure set-tenant umccr
+
+# Step 2: project context — prompts for tenant name and project name
+icav2 configure set-profile
 ```
 
-This creates or updates `~/.icav2-cli-plugins/config` with your credentials.
+This creates or updates `~/.icav2-cli-plugins/config`. Credentials are stored once on the tenant and shared by every profile that points at it.
 
-To set up multiple named profiles:
+To set up multiple named profiles in the same tenant:
 
 ```bash
-icav2 configure set production
-icav2 configure set staging
+icav2 configure set-profile production
+icav2 configure set-profile staging
 ```
 
 Then switch between them with:

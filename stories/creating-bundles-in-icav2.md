@@ -6,7 +6,7 @@ In this case we want to create the bundle containing the dragen-somatic-with-ger
 
 Bundles are a great way to share data and pipelines from one project to another.
 
-Bundles are project-agnostic but do belong to a tenant.  
+Bundles are project-agnostic but do belong to a single ICAv2 tenant.
 
 Bundles can be shared between tenants using an email sharing dance via the UI (not discussed in this document)
 

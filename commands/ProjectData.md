@@ -10,15 +10,15 @@
 - [Find](#find)
   - [find usage](#find-usage)
   - [Autocompletion](#autocompletion-2)
-  - [GIF Example](#gif-example)
+  - [Example](#example-2)
 - [S3-Sync Commands](#s3-sync-commands)
   - [s3-sync-upload usage](#s3-sync-upload-usage)
   - [s3-sync-download usage](#s3-sync-download-usage)
-  - [Example](#example-2)
+  - [Example](#example-3)
   - [Autocompletion](#autocompletion-3)
 - [Create Download Script](#create-download-script)
   - [Usage](#usage-1)
-  - [GIF Example](#gif-example-1)
+  - [Example](#example-4)
   - [Autocompletion](#autocompletion-4)
 
 ## Main help
@@ -229,9 +229,18 @@ Example: icav2 projectdata find /reference_data/
 
 Use the `<tab>` command to traverse through files and folders as you would with a regular file system
 
-### GIF Example
+### Example
 
-:construction:
+Find all BAM files under `/output_data/` down to a maximum depth of two folders:
+
+```bash
+icav2 projectdata find /output_data/ --type FILE --name '.*\.bam$' --max-depth 2
+```
+
+```text
+/output_data/sampleA/alignments/sampleA.bam
+/output_data/sampleB/alignments/sampleB.bam
+```
 
 ## S3-Sync Commands
 
@@ -406,9 +415,24 @@ Examples: icav2 projectdata create-download-script /test_data/outputs/
 ```
 
 
-### GIF Example
+### Example
 
-:construction:
+Create a self-contained download script for a project folder:
+
+```bash
+icav2 projectdata create-download-script /test_data/outputs/ --name test-data-outputs
+```
+
+```text
+Wrote download script to '$PWD/download-test-data-outputs.sh'
+```
+
+Run the generated script on any machine (no icav2 CLI required) to pull the files via the
+embedded presigned URLs:
+
+```bash
+bash download-test-data-outputs.sh
+```
 
 ### Autocompletion
 
